@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Snake Game</h1>
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    <div id="gameOver" style="display:none;">
+        <h2>Game Over</h2>
+        <button id="restartButton">Try Again</button>
+    </div>
+    <div>
+        <label for="speedControl">Speed:</label>
+        <input type="range" id="speedControl" min="50" max="250" value="150">
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
