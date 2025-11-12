@@ -1,4 +1,3 @@
-
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const gameOverContainer = document.getElementById('gameOver');
@@ -46,16 +45,28 @@ function collision(head, array) {
     return false;
 }
 
+function roundRect(x, y, width, height, radius = 5) {
+  if (width < 2 * radius) radius = width / 2;
+  if (height < 2 * radius) radius = height / 2;
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + width, y, x + width, y + height, radius);
+  ctx.arcTo(x + width, y + height, x, y + height, radius);
+  ctx.arcTo(x, y + height, x, y, radius);
+  ctx.arcTo(x, y, x + width, y, radius);
+  ctx.closePath();
+}
+
 function draw() {
     ctx.fillStyle = 'lightgreen';
     ctx.fillRect(0, 0, 20 * box, 20 * box);
 
     for (let i = 0; i < snake.length; i++) {
-        ctx.fillStyle = (i == 0) ? 'green' : 'white';
-        ctx.fillRect(snake[i].x, snake[i].y, box, box);
-
+        ctx.fillStyle = (i == 0) ? 'deeppink' : 'lightpink';
+        roundRect(snake[i].x, snake[i].y, box, box, 5);
+        ctx.fill();
         ctx.strokeStyle = 'red';
-        ctx.strokeRect(snake[i].x, snake[i].y, box, box);
+        ctx.stroke();
     }
 
     ctx.fillStyle = 'red';
